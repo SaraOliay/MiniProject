@@ -1,5 +1,4 @@
 # Person 1 outputs and runtime files
-data/processed/
 logs/
 
 # secrets

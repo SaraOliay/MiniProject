@@ -1,0 +1,3 @@
+violation_id,latitude,longitude,reject_reason
+TV000704,95.0,51.311602,invalid_coordinates
+TV000805,36.303594,210.0,invalid_coordinates
