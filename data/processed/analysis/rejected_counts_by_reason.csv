@@ -1,0 +1,9 @@
+reason,count
+duplicate_violation_id,2
+invalid_coordinates,2
+invalid_date,1
+missing_required_field:fine_amount,1
+missing_required_field:is_repeat_offender,1
+missing_required_field:vehicle_type,1
+missing_required_field:violation_type,1
+negative_fine,1

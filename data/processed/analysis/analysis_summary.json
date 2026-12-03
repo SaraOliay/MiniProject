@@ -1,0 +1,462 @@
+{
+  "contract_version": "1.0",
+  "rows_read": 1200,
+  "rows_valid": 1190,
+  "rows_rejected": 10,
+  "fine_threshold_rials": 1000000.0,
+  "top_fine_quantile": 0.9,
+  "quantile_method": "linear",
+  "coordinate_bounds": {
+    "lat_min": 24.5,
+    "lat_max": 40.0,
+    "lon_min": 44.0,
+    "lon_max": 63.5
+  },
+  "fine_summary_rials": {
+    "mean": 1174462.18,
+    "median": 1080000.0,
+    "min": 520000.0,
+    "max": 2390000.0
+  },
+  "questions": {
+    "total_valid_violations": 1190,
+    "most_common_violation_type": {
+      "violation_type": "سرعت غیرمجاز",
+      "count": 303
+    },
+    "top_district": {
+      "district": "منطقه 6",
+      "count": 93
+    },
+    "mean_fine_by_violation_type": [
+      {
+        "violation_type": "عبور از چراغ قرمز",
+        "mean_fine": 1999193.55,
+        "count": 124
+      },
+      {
+        "violation_type": "سرعت غیرمجاز",
+        "mean_fine": 1530000.0,
+        "count": 303
+      },
+      {
+        "violation_type": "ورود ممنوع",
+        "mean_fine": 1242602.74,
+        "count": 73
+      },
+      {
+        "violation_type": "عبور از خط ویژه",
+        "mean_fine": 1128850.57,
+        "count": 87
+      },
+      {
+        "violation_type": "استفاده از تلفن همراه",
+        "mean_fine": 1052413.79,
+        "count": 116
+      },
+      {
+        "violation_type": "پارک دوبل",
+        "mean_fine": 937333.33,
+        "count": 180
+      },
+      {
+        "violation_type": "توقف ممنوع",
+        "mean_fine": 719823.53,
+        "count": 170
+      },
+      {
+        "violation_type": "نبستن کمربند",
+        "mean_fine": 613357.66,
+        "count": 137
+      }
+    ],
+    "monthly_trend": [
+      {
+        "month": "2025-01",
+        "count": 57,
+        "mean_fine": 1215789.47,
+        "total_fine": 69300000.0
+      },
+      {
+        "month": "2025-02",
+        "count": 50,
+        "mean_fine": 1163600.0,
+        "total_fine": 58180000.0
+      },
+      {
+        "month": "2025-03",
+        "count": 50,
+        "mean_fine": 1140600.0,
+        "total_fine": 57030000.0
+      },
+      {
+        "month": "2025-04",
+        "count": 56,
+        "mean_fine": 1125357.14,
+        "total_fine": 63020000.0
+      },
+      {
+        "month": "2025-05",
+        "count": 54,
+        "mean_fine": 1120185.19,
+        "total_fine": 60490000.0
+      },
+      {
+        "month": "2025-06",
+        "count": 46,
+        "mean_fine": 1162173.91,
+        "total_fine": 53460000.0
+      },
+      {
+        "month": "2025-07",
+        "count": 57,
+        "mean_fine": 1242105.26,
+        "total_fine": 70800000.0
+      },
+      {
+        "month": "2025-08",
+        "count": 55,
+        "mean_fine": 1154545.45,
+        "total_fine": 63500000.0
+      },
+      {
+        "month": "2025-09",
+        "count": 51,
+        "mean_fine": 1116862.75,
+        "total_fine": 56960000.0
+      },
+      {
+        "month": "2025-10",
+        "count": 59,
+        "mean_fine": 1133389.83,
+        "total_fine": 66870000.0
+      },
+      {
+        "month": "2025-11",
+        "count": 53,
+        "mean_fine": 1268301.89,
+        "total_fine": 67220000.0
+      },
+      {
+        "month": "2025-12",
+        "count": 41,
+        "mean_fine": 1153658.54,
+        "total_fine": 47300000.0
+      },
+      {
+        "month": "2026-01",
+        "count": 59,
+        "mean_fine": 1198474.58,
+        "total_fine": 70710000.0
+      },
+      {
+        "month": "2026-02",
+        "count": 51,
+        "mean_fine": 1190392.16,
+        "total_fine": 60710000.0
+      },
+      {
+        "month": "2026-03",
+        "count": 60,
+        "mean_fine": 1116166.67,
+        "total_fine": 66970000.0
+      },
+      {
+        "month": "2026-04",
+        "count": 36,
+        "mean_fine": 1203333.33,
+        "total_fine": 43320000.0
+      },
+      {
+        "month": "2026-05",
+        "count": 51,
+        "mean_fine": 1225686.27,
+        "total_fine": 62510000.0
+      },
+      {
+        "month": "2026-06",
+        "count": 65,
+        "mean_fine": 1270769.23,
+        "total_fine": 82600000.0
+      },
+      {
+        "month": "2026-07",
+        "count": 46,
+        "mean_fine": 1062608.7,
+        "total_fine": 48880000.0
+      },
+      {
+        "month": "2026-08",
+        "count": 41,
+        "mean_fine": 1122682.93,
+        "total_fine": 46030000.0
+      },
+      {
+        "month": "2026-09",
+        "count": 57,
+        "mean_fine": 1102807.02,
+        "total_fine": 62860000.0
+      },
+      {
+        "month": "2026-10",
+        "count": 63,
+        "mean_fine": 1283968.25,
+        "total_fine": 80890000.0
+      },
+      {
+        "month": "2026-11",
+        "count": 32,
+        "mean_fine": 1187500.0,
+        "total_fine": 38000000.0
+      }
+    ],
+    "vehicle_share": [
+      {
+        "vehicle_type": "سواری",
+        "count": 659,
+        "share": 0.553782
+      },
+      {
+        "vehicle_type": "موتورسیکلت",
+        "count": 227,
+        "share": 0.190756
+      },
+      {
+        "vehicle_type": "تاکسی",
+        "count": 91,
+        "share": 0.076471
+      },
+      {
+        "vehicle_type": "وانت",
+        "count": 86,
+        "share": 0.072269
+      },
+      {
+        "vehicle_type": "کامیون",
+        "count": 65,
+        "share": 0.054622
+      },
+      {
+        "vehicle_type": "اتوبوس",
+        "count": 61,
+        "share": 0.051261
+      },
+      {
+        "vehicle_type": "نوع نامشخص",
+        "count": 1,
+        "share": 0.00084
+      }
+    ],
+    "top_5_districts": [
+      {
+        "rank": 1,
+        "district": "منطقه 6",
+        "count": 93
+      },
+      {
+        "rank": 2,
+        "district": "منطقه 7",
+        "count": 82
+      },
+      {
+        "rank": 3,
+        "district": "منطقه 8",
+        "count": 82
+      },
+      {
+        "rank": 4,
+        "district": "منطقه 3",
+        "count": 81
+      },
+      {
+        "rank": 5,
+        "district": "منطقه 5",
+        "count": 78
+      }
+    ],
+    "most_frequent_type_per_district": [
+      {
+        "district": "",
+        "violation_type": "عبور از خط ویژه",
+        "count": 1
+      },
+      {
+        "district": "منطقه 1",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 13
+      },
+      {
+        "district": "منطقه 10",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 14
+      },
+      {
+        "district": "منطقه 11",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 19
+      },
+      {
+        "district": "منطقه 12",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 14
+      },
+      {
+        "district": "منطقه 13",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 17
+      },
+      {
+        "district": "منطقه 14",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 14
+      },
+      {
+        "district": "منطقه 15",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 9
+      },
+      {
+        "district": "منطقه 16",
+        "violation_type": "توقف ممنوع",
+        "count": 4
+      },
+      {
+        "district": "منطقه 17",
+        "violation_type": "پارک دوبل",
+        "count": 7
+      },
+      {
+        "district": "منطقه 18",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 9
+      },
+      {
+        "district": "منطقه 19",
+        "violation_type": "پارک دوبل",
+        "count": 5
+      },
+      {
+        "district": "منطقه 2",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 22
+      },
+      {
+        "district": "منطقه 20",
+        "violation_type": "استفاده از تلفن همراه",
+        "count": 6
+      },
+      {
+        "district": "منطقه 21",
+        "violation_type": "پارک دوبل",
+        "count": 6
+      },
+      {
+        "district": "منطقه 22",
+        "violation_type": "پارک دوبل",
+        "count": 6
+      },
+      {
+        "district": "منطقه 3",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 17
+      },
+      {
+        "district": "منطقه 4",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 21
+      },
+      {
+        "district": "منطقه 5",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 20
+      },
+      {
+        "district": "منطقه 6",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 18
+      },
+      {
+        "district": "منطقه 7",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 23
+      },
+      {
+        "district": "منطقه 8",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 23
+      },
+      {
+        "district": "منطقه 9",
+        "violation_type": "سرعت غیرمجاز",
+        "count": 24
+      }
+    ],
+    "repeat_offender_vs_others_mean_fine": {
+      "repeat_offender": {
+        "count": 340,
+        "mean_fine": 1157794.12
+      },
+      "other": {
+        "count": 850,
+        "mean_fine": 1181129.41
+      }
+    },
+    "top_10_percent_fines": {
+      "quantile": 0.9,
+      "method": "linear",
+      "rule": "fine_amount >= cutoff_rials",
+      "cutoff_rials": 1780000.0,
+      "count": 126
+    },
+    "rejected_counts_by_reason": [
+      {
+        "reason": "duplicate_violation_id",
+        "count": 2
+      },
+      {
+        "reason": "invalid_coordinates",
+        "count": 2
+      },
+      {
+        "reason": "invalid_date",
+        "count": 1
+      },
+      {
+        "reason": "missing_required_field:fine_amount",
+        "count": 1
+      },
+      {
+        "reason": "missing_required_field:is_repeat_offender",
+        "count": 1
+      },
+      {
+        "reason": "missing_required_field:vehicle_type",
+        "count": 1
+      },
+      {
+        "reason": "missing_required_field:violation_type",
+        "count": 1
+      },
+      {
+        "reason": "negative_fine",
+        "count": 1
+      }
+    ],
+    "rejected_counts_by_base_reason": {
+      "missing_required_field": 4,
+      "duplicate_violation_id": 2,
+      "invalid_date": 1,
+      "negative_fine": 1,
+      "non_numeric_fine": 0,
+      "invalid_coordinates": 2,
+      "invalid_boolean": 0
+    }
+  },
+  "fines_above_threshold": {
+    "threshold_rials": 1000000.0,
+    "rule": "fine_amount > threshold_rials",
+    "count": 698
+  },
+  "invalid_coordinates_count": 2,
+  "missing_coordinates_count": 1
+}
