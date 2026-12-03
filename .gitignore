@@ -1,12 +1,18 @@
-.env
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-*.egg-info/
+# Person 1 outputs and runtime files
 data/processed/
 logs/
+
+# secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+reports/
+.ruff_cache/
 .DS_Store

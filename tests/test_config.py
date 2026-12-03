@@ -1,78 +1,41 @@
-"""Unit tests for database settings loaded from the environment."""
+"""Configuration: environment defaults and CLI overrides."""
+
+from __future__ import annotations
 
 import pytest
 
-from src.db.config import REQUIRED_ENV, ConfigError, load_db_config
+from src.config import load_config
 
 
-def _env():
-    return {
-        "DB_HOST": "db",
-        "DB_PORT": "5432",
-        "DB_NAME": "traffic_violations",
-        "DB_USER": "pipeline",
-        "DB_PASSWORD": "super-secret-value",
-    }
+def test_cli_overrides_environment(monkeypatch, tmp_path):
+    monkeypatch.setenv("TV_FINE_THRESHOLD", "10")
+    monkeypatch.setenv("TV_RAW_CSV", str(tmp_path / "from-env.csv"))
+    config = load_config(
+        [
+            "--fine-threshold",
+            "25",
+            "--raw-csv",
+            str(tmp_path / "from-cli.csv"),
+            "--as-of",
+            "2026-12-03T03:30:00+03:30",
+        ]
+    )
+    assert config.fine_threshold == 25
+    assert config.raw_csv == (tmp_path / "from-cli.csv").resolve()
+    assert config.resolved_as_of() == "2026-12-03T00:00:00Z"
 
 
-def test_load_db_config_reads_environment():
-    config = load_db_config(_env())
-    assert config.host == "db"
-    assert config.port == 5432
-    assert config.name == "traffic_violations"
-    assert config.user == "pipeline"
-    assert config.password == "super-secret-value"
-    assert config.connect_attempts == 5
-    assert config.backoff_seconds == 0.5
-    assert config.connect_timeout == 5
+def test_environment_is_used_when_cli_is_omitted(monkeypatch):
+    monkeypatch.setenv("TV_FINE_THRESHOLD", "10")
+    monkeypatch.setenv("TV_TOP_FINE_QUANTILE", "0.8")
+    config = load_config([])
+    assert config.fine_threshold == 10
+    assert config.top_fine_quantile == 0.8
+    assert config.raw_csv.name == "traffic_violations.csv"
 
 
-def test_repr_hides_password():
-    config = load_db_config(_env())
-    text = repr(config)
-    assert "super-secret-value" not in text
-    assert "password='***'" in text
-
-
-def test_missing_password_names_the_variable():
-    env = _env()
-    env["DB_PASSWORD"] = "   "
-    with pytest.raises(ConfigError) as caught:
-        load_db_config(env)
-    assert "DB_PASSWORD" in str(caught.value)
-
-
-def test_each_required_variable_is_reported():
-    for name in REQUIRED_ENV:
-        env = _env()
-        del env[name]
-        with pytest.raises(ConfigError) as caught:
-            load_db_config(env)
-        assert name in str(caught.value)
-
-
-def test_attempts_and_backoff_are_configurable():
-    env = _env()
-    env["DB_CONNECT_ATTEMPTS"] = "3"
-    env["DB_CONNECT_BACKOFF_SECONDS"] = "0.25"
-    env["DB_CONNECT_TIMEOUT"] = "2"
-    config = load_db_config(env)
-    assert config.connect_attempts == 3
-    assert config.backoff_seconds == 0.25
-    assert config.connect_timeout == 2
-
-
-def test_invalid_port_is_rejected():
-    env = _env()
-    env["DB_PORT"] = "not-a-port"
-    with pytest.raises(ConfigError) as caught:
-        load_db_config(env)
-    assert "DB_PORT" in str(caught.value)
-
-
-def test_attempts_must_be_at_least_one():
-    env = _env()
-    env["DB_CONNECT_ATTEMPTS"] = "0"
-    with pytest.raises(ConfigError) as caught:
-        load_db_config(env)
-    assert "DB_CONNECT_ATTEMPTS" in str(caught.value)
+def test_bad_quantile_and_bad_bounds_are_rejected():
+    with pytest.raises(ValueError, match="quantile"):
+        load_config(["--top-fine-quantile", "1"])
+    with pytest.raises(ValueError, match="lat_min"):
+        load_config(["--lat-min", "50", "--lat-max", "10"])
